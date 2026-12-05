@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="Shivam Singh’s software portfolio. Explore applied AI, computer vision, and data analytics projects with technical case studies and source code.">
+  <title>Shivam Singh — Applied AI &amp; Software Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell header">
+    <a class="brand" href="#top"><span class="monogram" aria-hidden="true">SS</span> Shivam Singh</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+      <a class="github" href="https://github.com/shivam-singh24">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="eyebrow">Applied AI &amp; Software</p>
+        <h1 id="name">Shivam Singh<span>.</span></h1>
+      </div>
+      <div class="hero-intro">
+        <p>I build Python applications for industrial inspection, customer support, and data analysis.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore my work</a>
+          <a class="button" href="assets/Shivam_Singh_Resume.pdf" download="Shivam_Singh_Resume.pdf">Download resume</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title" class="work">
+      <div class="section-head">
+        <h2 id="work-title">Selected projects</h2>
+        <a class="quiet-link" href="https://github.com/shivam-singh24?tab=repositories">All repositories</a>
+      </div>
+
+      <article class="featured" id="steel">
+        <figure class="feature-visual">
+          <div class="visual-image">
+            <img src="assets/steel-surface.webp" alt="" width="960" height="720" fetchpriority="high">
+            <span class="scan-frame" aria-hidden="true"></span>
+          </div>
+          <figcaption>Steel surface inspection · Concept image</figcaption>
+        </figure>
+        <div class="feature-copy">
+          <p class="eyebrow">Featured project · Computer vision</p>
+          <h3>AI Steel Quality Triage</h3>
+          <p class="description">Turns steel surface photos into annotated defect detections and inspection reports. An inspector reviews the evidence and records the final decision.</p>
+          <p class="stack">YOLO · FastAPI · React · FAISS · SQLite</p>
+          <div class="project-links">
+            <a href="https://github.com/shivam-singh24/ai-steel-quality-triage/blob/master/docs/screenshots/annotated_image.png">View inspection screenshot</a>
+            <a href="https://github.com/shivam-singh24/ai-steel-quality-triage">Source code</a>
+          </div>
+        </div>
+        <details class="feature-decisions">
+          <summary>Engineering decisions</summary>
+          <div class="detail-body">
+            <p><strong>Inspection workflow.</strong> YOLO locates defects, rules flag cases for review, and FAISS retrieves inspection guidance. The app generates a report and records the inspector’s decision separately.</p>
+            <p><strong>Local deployment.</strong> FastAPI serves the compiled React interface and API from one port. The app checks that the report and annotated images exist before committing an inspection record.</p>
+            <p><strong>Validation scope.</strong> The model was trained on NEU-DET-style images. New plant data would require validation before operational use.</p>
+          </div>
+        </details>
+      </article>
+
+      <div class="more-work">
+        <h3 class="more-title">More projects</h3>
+        <article class="project" id="copilot">
+          <div class="project-title">
+            <p class="eyebrow">NLP · Retrieval</p>
+            <h4>Customer Support Copilot</h4>
+          </div>
+          <div class="project-copy">
+            <p class="description">Classifies support tickets, recommends a queue and priority, and drafts replies for agents to review. Policy retrieval runs only when the ticket intent calls for it.</p>
+            <p class="stack">scikit-learn · FAISS · FastAPI · Streamlit</p>
+            <div class="project-links">
+              <a href="https://github.com/shivam-singh24/customer-support-copilot/tree/main/customer-support-copilot">Source code</a>
+              <a href="https://huggingface.co/spaces/sshivamm/customer-support-copilot">Open demo</a>
+            </div>
+            <details>
+              <summary>Engineering decisions</summary>
+              <div class="detail-body">
+                <p><strong>Route before retrieval.</strong> The intent classifier sends support-policy issues through multilingual retrieval and routes general inquiries to a reply workflow without a policy lookup.</p>
+                <p><strong>Deployment trade-off.</strong> The repository keeps FastAPI and Streamlit separate. The Hugging Face demo calls the same analyzer directly from Streamlit after the full inference route exceeded the original free host’s memory limit.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" id="sentriface">
+          <div class="project-title">
+            <p class="eyebrow">Edge inference · Computer vision</p>
+            <h4>SentriFace Edge</h4>
+          </div>
+          <div class="project-copy">
+            <p class="description">An offline face identification application designed for low-end Windows PCs. It supports local enrollment, matching, and a review queue for proposed identity updates.</p>
+            <p class="stack">Python · ONNX Runtime · React · SQLite</p>
+            <div class="project-links"><a href="https://github.com/shivam-singh24/sentriface-edge">Source code</a></div>
+            <details>
+              <summary>Engineering decisions</summary>
+              <div class="detail-body">
+                <p><strong>CPU-first inference.</strong> Hardware profiles set worker counts, ONNX threads, and image sizes. The benchmark command reports timings for individual stages.</p>
+                <p><strong>Review before enrollment.</strong> Image quality checks screen new samples before they enter the queue. Reviewers can confirm or reject proposed identity assignments.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" id="working-capital">
+          <div class="project-title">
+            <p class="eyebrow">Data analytics · Manufacturing</p>
+            <h4>Working Capital Risk Analytics</h4>
+          </div>
+          <div class="project-copy">
+            <p class="description">An interactive dashboard for exploring inventory, collections, payables, and supplier concentration. It uses synthetic manufacturing data to show working-capital risk and what-if scenarios.</p>
+            <p class="stack">Pandas · SQLite · Streamlit · Plotly</p>
+            <div class="project-links"><a href="https://github.com/shivam-singh24/Corporate-Credit-Working-Capital-Risk-Analytics-for-Manufacturing-Firms">Source code</a></div>
+            <details>
+              <summary>Engineering decisions</summary>
+              <div class="detail-body">
+                <p><strong>Explainable scoring.</strong> The pipeline loads CSVs into SQLite, calculates working-capital KPIs, and uses explicit thresholds to show which signals contributed to the risk score.</p>
+                <p><strong>Scenario modeling.</strong> Users can change assumptions around inventory, collection speed, or supplier terms. Tests cover the KPI, risk, and scenario engines.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="approach" class="approach" aria-labelledby="approach-title">
+      <div>
+        <h2 id="approach-title">How I build</h2>
+      </div>
+      <div class="principles">
+        <div><h3>Make decisions inspectable</h3><p>Show the evidence behind a recommendation, whether it comes from a defect detection, a retrieved policy, or a risk threshold.</p></div>
+        <div><h3>Design around real constraints</h3><p>Account for CPU limits, memory budgets, and the review steps people need before acting on a result.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer" id="contact">
+    <a class="brand" href="#top"><span class="monogram" aria-hidden="true">SS</span> Shivam Singh</a>
+    <nav class="footer-links" aria-label="Contact and profiles">
+      <a href="mailto:shivam05016@gmail.com">shivam05016@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shivam-singh-019166332/">LinkedIn</a>
+      <a href="https://github.com/shivam-singh24">GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>
